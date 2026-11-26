@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homework 1: Student report card</title>
+  <style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Calibri, Arial, sans-serif; background-color: #f6f5fb; color: #1c1830; line-height: 1.5; }
+header { background-color: #241a4d; color: white; padding: 26px 20px; text-align: center; }
+header h1 { margin: 0 0 6px; font-size: 30px; } header p { margin: 0; color: #d9d2ee; font-size: 17px; }
+main { max-width: 1000px; margin: 0 auto; padding: 16px 16px 60px; }
+section { background-color: white; border-radius: 12px; padding: 18px 22px; margin: 20px 0; box-shadow: 0 2px 8px rgba(36, 26, 77, 0.08); }
+h2 { margin: 0 0 6px; font-size: 22px; color: #241a4d; }
+.lvl { display: inline-block; color: white; border-radius: 12px; padding: 1px 12px; font-size: 14px; font-weight: bold; margin-right: 8px; }
+.uses { font-size: 14px; color: #5b5670; }
+.lab { font-size: 13px; font-weight: bold; color: #6a3fd3; margin: 8px 0 4px; }
+textarea { width: 100%; font-family: Consolas, "Courier New", monospace; font-size: 15px; background-color: #241a4d; color: #f4f1ff; border: none; border-radius: 8px; padding: 12px; resize: vertical; }
+.btns { display: flex; gap: 8px; margin: 6px 0; flex-wrap: wrap; }
+button { background-color: #0e8f7e; color: white; border: none; border-radius: 6px; padding: 7px 16px; font-size: 15px; font-weight: bold; cursor: pointer; }
+button.ghost { background-color: #e5e1f2; color: #241a4d; } button.check { background-color: #6a3fd3; }
+pre { background-color: #10131c; color: #d7f5d0; border-radius: 8px; padding: 10px 12px; font-family: Consolas, "Courier New", monospace; font-size: 14px; min-height: 36px; margin: 0; white-space: pre-wrap; }
+pre.exp { color: #ffe7a3; } pre .err { color: #ff8a80; }
+.res { font-weight: bold; margin: 6px 0; } .ok { color: #0e8f7e; } .no { color: #c2417a; }
+details { background-color: #fff8e6; border: 1px solid #f0d58a; border-radius: 8px; padding: 8px 14px; margin: 10px 0 0; }
+summary { cursor: pointer; font-weight: bold; }
+.box { background-color: #eef3fb; border-left: 5px solid #241a4d; padding: 10px 16px; border-radius: 6px; }
+.two { display: flex; flex-wrap: wrap; gap: 16px; } .two > div { flex: 1; min-width: 300px; }
+table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid #d9d2ee; padding: 7px 10px; text-align: left; } th { background-color: #6a3fd3; color: white; }
+code { background-color: #f1eefa; padding: 1px 6px; border-radius: 4px; font-family: Consolas, "Courier New", monospace; }
+ul { margin: 4px 0; padding-left: 22px; }
+  </style>
+</head>
+<body>
+  <header><h1>Homework 1: Student report card</h1><p>Easy · JS 01 · with hints</p></header>
+  <main>
+<p><a href="../index.html">← All homework</a></p>
+<section><h2>The task</h2><p>Make a report card for one student: the total, the average with 1 decimal, a grade letter, and PASS or FAIL.</p><p class="lab">Steps</p><ol><li>total = the 3 marks added. average = total / 3.</li><li>Show the average with 1 decimal (toFixed).</li><li>grade with else if: 90+ A, 80+ B, 70+ C, 60+ D, else F.</li><li>PASS only if ALL 3 marks are 50 or more (&amp;&amp;), else FAIL.</li><li>Show every line with a template literal, like the expected result.</li></ol></section>
+<section class="box"><b>How:</b> open the folder <code>starter</code> in VS Code. The start values are already in <code>script.js</code>. Write your code under them. Open <code>index.html</code> in Chrome → F12 → Console. Compare with <code>expected-console.txt</code>.</section>
+<section><h2>Expected result in the Console</h2><pre class="exp">&gt; Report card: Sara
+&gt; Total: 235 / 300
+&gt; Average: 78.3
+&gt; Grade: C
+&gt; Result: PASS</pre>
+<p class="lab">Then change the start values and check again</p><table><tr><th>Change</th><th>You should see</th></tr><tr><td><code>english = 40</code></td><td>Result: FAIL (one mark is under 50)</td></tr><tr><td><code>math = 95, science = 98, english = 92</code></td><td>Average: 95.0, Grade: A</td></tr></table></section>
+<section><h2>Hints</h2><ol><li><code>const total = math + science + english;</code></li><li><code>average.toFixed(1) gives 78.3 (a string, only for showing).</code></li><li><code>let grade; then give it a value inside each { } of the else if.</code></li><li><code>if (math &gt;= 50 &amp;&amp; science &gt;= 50 &amp;&amp; english &gt;= 50) { ... } else { ... }</code></li></ol></section>
+<section><h2>Try it here (optional)</h2><p class="lab">script.js</p><textarea id="c1" rows="14" spellcheck="false">const name = "Sara";
+const math = 78;
+const science = 91;
+const english = 66;
+
+// write your code here
+</textarea>
+<div class="btns"><button type="button" onclick="runCode(1)">▶ Run</button><button type="button" class="check" onclick="checkCode(1)">✓ Check my answer</button><button type="button" class="ghost" onclick="resetCode(1)">Reset</button></div>
+<p id="r1" class="res"></p><p class="lab">Console</p><pre id="o1">Click Run</pre><span id="e1" data-want="Report card: Sara
+Total: 235 / 300
+Average: 78.3
+Grade: C
+Result: PASS" hidden></span></section>
+  </main>
+  <script>
+    // only for this page: run the code in a box, show what console.log prints, and check it
+    var START = {};
+    document.querySelectorAll("textarea").forEach(function (t) { START[t.id] = t.value; });
+    function show(v) { if (typeof v === "string") return v; if (v === undefined) return "undefined"; if (typeof v !== "object" || v === null) return String(v); try { return JSON.stringify(v); } catch (e) { return String(v); } }
+    function exec(k) {
+      var lines = [];
+      var fake = { log: function () { lines.push(Array.prototype.map.call(arguments, show).join(" ")); console.log.apply(console, arguments); if (lines.length > 500) throw new Error("STOP"); } };
+      try { new Function("console", document.getElementById("c" + k).value)(fake); return { lines: lines }; }
+      catch (e) { return { lines: lines, err: e.message === "STOP" ? "It never stops (an infinite loop). This page stopped it." : "Uncaught " + e.name + ": " + e.message }; }
+    }
+    function runCode(k) {
+      var r = exec(k), out = document.getElementById("o" + k);
+      out.textContent = r.lines.length ? r.lines.map(function (l) { return "> " + l; }).join("\n") : (r.err ? "" : "(nothing in the Console)");
+      if (r.err) { var s = document.createElement("span"); s.className = "err"; s.textContent = (r.lines.length ? "\n" : "") + r.err; out.appendChild(s); }
+      return r;
+    }
+    function checkCode(k) {
+      var r = runCode(k), want = document.getElementById("e" + k).dataset.want, res = document.getElementById("r" + k);
+      var got = r.lines.map(function (l) { return l.trim(); }).join("\n");
+      if (!r.err && got === want) { res.textContent = "✓ Correct! The output is the same as the expected result."; res.className = "res ok"; }
+      else { res.textContent = "✗ Not yet: compare your output with the expected result."; res.className = "res no"; }
+    }
+    function resetCode(k) { document.getElementById("c" + k).value = START["c" + k]; document.getElementById("o" + k).textContent = "Click Run"; var r = document.getElementById("r" + k); if (r) r.textContent = ""; }
+  </script>
+</body>
+</html>

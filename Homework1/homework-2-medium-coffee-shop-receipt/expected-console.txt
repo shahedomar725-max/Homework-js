@@ -1,0 +1,5 @@
+> Cup price: 2.75 JD
+> Subtotal: 8.25 JD
+> Discount: 10%
+> Tax (16%): 1.19 JD
+> Total: 8.61 JD
